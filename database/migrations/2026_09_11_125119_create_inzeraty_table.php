@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('nazev');
             $table->text('popis')->nullable();
             $table->decimal('cena', 8, 2);
-            $table->string('stav_ucebnice')->default('pouzita');
+            $table->string('stav_ucebnice')->nullable();
             $table->string('stav_inzeratu')->default('aktivni');
         });
     }
