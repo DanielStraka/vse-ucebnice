@@ -11,11 +11,31 @@
             </flux:sidebar.header>
 
             <flux:sidebar.nav>
-                <flux:sidebar.group :heading="__('Platform')" class="grid">
+                <flux:sidebar.group :heading="__('Menu')" class="grid">
                     <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
                         {{ __('Dashboard') }}
                     </flux:sidebar.item>
+
+                    <flux:sidebar.item icon="book-open" href="#">
+                        {{ __('Moje inzeráty') }}
+                    </flux:sidebar.item>
                 </flux:sidebar.group>
+
+                @if (auth()->user()->role === 'administrator')
+                    <flux:sidebar.group :heading="__('Administrace')" class="grid">
+                        <flux:sidebar.item icon="users" href="#">
+                            {{ __('Uživatelé') }}
+                        </flux:sidebar.item>
+
+                        <flux:sidebar.item icon="tag" href="#">
+                            {{ __('Inzeráty') }}
+                        </flux:sidebar.item>
+
+                        <flux:sidebar.item icon="academic-cap" href="#">
+                            {{ __('Předměty') }}
+                        </flux:sidebar.item>
+                    </flux:sidebar.group>
+                @endif
             </flux:sidebar.nav>
 
             <flux:spacer />
