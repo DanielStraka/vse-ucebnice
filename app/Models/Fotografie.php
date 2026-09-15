@@ -15,6 +15,9 @@ class Fotografie extends Model
         'poradi',
     ];
 
+    /**
+     * @return BelongsTo<Inzerat, $this>
+     */
     public function inzerat(): BelongsTo
     {
         return $this->belongsTo(Inzerat::class);

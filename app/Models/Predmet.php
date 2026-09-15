@@ -14,6 +14,9 @@ class Predmet extends Model
         'nazev_predmetu',
     ];
 
+    /**
+     * @return BelongsToMany<Inzerat, $this>
+     */
     public function inzeraty(): BelongsToMany
     {
         return $this->belongsToMany(Inzerat::class, 'inzerat_predmet')->withTimestamps();

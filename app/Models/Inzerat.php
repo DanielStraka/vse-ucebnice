@@ -20,16 +20,25 @@ class Inzerat extends Model
         'stav_inzeratu',
     ];
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
+    /**
+     * @return HasMany<Fotografie, $this>
+     */
     public function fotografie(): HasMany
     {
         return $this->hasMany(Fotografie::class);
     }
 
+    /**
+     * @return BelongsToMany<Predmet, $this>
+     */
     public function predmety(): BelongsToMany
     {
         return $this->belongsToMany(Predmet::class, 'inzerat_predmet')->withTimestamps();

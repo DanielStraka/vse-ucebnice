@@ -61,6 +61,9 @@ class User extends Authenticatable implements PasskeyUser
             : $initials;
     }
 
+    /**
+     * @return HasMany<Inzerat, $this>
+     */
     public function inzeraty(): HasMany
     {
         return $this->hasMany(Inzerat::class);
