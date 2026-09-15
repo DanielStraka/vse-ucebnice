@@ -2,13 +2,12 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use Illuminate\Database\Seeder;
 use App\Models\Fotografie;
 use App\Models\Inzerat;
 use App\Models\Predmet;
-
+use App\Models\User;
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
@@ -23,6 +22,7 @@ class DatabaseSeeder extends Seeder
 
         if (! $user) {
             $this->command->warn('Zaregitruj se přes web');
+
             return;
         }
 
