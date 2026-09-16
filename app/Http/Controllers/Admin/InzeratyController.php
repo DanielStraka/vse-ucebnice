@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use App\Models\Inzerat;
+
+class InzeratyController extends Controller
+{
+    public function index(Request $request)
+    {
+        $search = $request->get('search');
+
+        $inzeraty = Inzerat::with('user')
+            ->when($search, function ($query, $search) {
+                $query->where('nazev', 'like', "%{$search}%");
+            })
+            ->latest()
+            ->get();
+
+        return view('admin.inzeraty.index', [
+            'inzeraty' => $inzeraty,
+            'search' => $search,
+        ]);
+    }
+}

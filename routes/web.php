@@ -1,11 +1,23 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\InzeratyController;
+use App\Http\Controllers\Admin\PredmetyController;
+use App\Http\Controllers\Admin\UzivateleController;
+use App\Http\Middleware\EnsureUserIsAdministrator;
 
 Route::view('/', 'welcome')->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::view('dashboard', 'dashboard')->name('dashboard');
+
+    Route::middleware(EnsureUserIsAdministrator::class)->prefix('admin')->name('admin.')->group(function () {
+        Route::get('uzivatele', [UzivateleController::class, 'index'])->name('uzivatele.index');
+        Route::get('inzeraty', [InzeratyController::class, 'index'])->name('inzeraty.index');
+        Route::get('predmety', [PredmetyController::class, 'index'])->name('predmety.index');
+        Route::delete('predmety/{predmet}', [PredmetyController::class, 'destroy'])->name('predmety.destroy');
+    });
+
 });
 
 require __DIR__.'/settings.php';

@@ -23,15 +23,15 @@
 
                 @if (auth()->user()->role === 'administrator')
                     <flux:sidebar.group :heading="__('Administrace')" class="grid">
-                        <flux:sidebar.item icon="users" href="#">
+                        <flux:sidebar.item icon="users" :href="route('admin.uzivatele.index')" :current="request()->routeIs('admin.uzivatele.index')" wire:navigate>
                             {{ __('Uživatelé') }}
                         </flux:sidebar.item>
 
-                        <flux:sidebar.item icon="tag" href="#">
+                        <flux:sidebar.item icon="tag" :href="route('admin.inzeraty.index')" :current="request()->routeIs('admin.inzeraty.index')" wire:navigate>
                             {{ __('Inzeráty') }}
                         </flux:sidebar.item>
 
-                        <flux:sidebar.item icon="academic-cap" href="#">
+                        <flux:sidebar.item icon="academic-cap" :href="route('admin.predmety.index')" :current="request()->routeIs('admin.predmety.index')" wire:navigate>
                             {{ __('Předměty') }}
                         </flux:sidebar.item>
                     </flux:sidebar.group>
