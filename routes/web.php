@@ -6,10 +6,11 @@ use App\Http\Controllers\Admin\PredmetyController;
 use App\Http\Controllers\Admin\UzivateleController;
 use App\Http\Middleware\EnsureUserIsAdministrator;
 
-Route::view('/', 'welcome')->name('home');
+Route::view('/', 'home')->name('home');
+Route::redirect('dashboard', '/');
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::view('dashboard', 'dashboard')->name('dashboard');
+
 
     Route::middleware(EnsureUserIsAdministrator::class)->prefix('admin')->name('admin.')->group(function () {
         Route::get('uzivatele', [UzivateleController::class, 'index'])->name('uzivatele.index');
