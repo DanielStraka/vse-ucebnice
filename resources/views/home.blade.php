@@ -1,18 +1,36 @@
 <x-layouts::app :title="__('Hlavní stránka')">
-    <div class="flex h-full w-full flex-1 flex-col gap-4 rounded-xl">
-        <div class="grid auto-rows-min gap-4 md:grid-cols-3">
-            <div class="relative aspect-video overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-700">
-                <x-placeholder-pattern class="absolute inset-0 size-full stroke-gray-900/20 dark:stroke-neutral-100/20" />
-            </div>
-            <div class="relative aspect-video overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-700">
-                <x-placeholder-pattern class="absolute inset-0 size-full stroke-gray-900/20 dark:stroke-neutral-100/20" />
-            </div>
-            <div class="relative aspect-video overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-700">
-                <x-placeholder-pattern class="absolute inset-0 size-full stroke-gray-900/20 dark:stroke-neutral-100/20" />
-            </div>
-        </div>
-        <div class="relative h-full flex-1 overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-700">
-            <x-placeholder-pattern class="absolute inset-0 size-full stroke-gray-900/20 dark:stroke-neutral-100/20" />
+    <div class="p-6">
+        <flux:heading size="xl" class="mb-6">Nabízené učebnice</flux:heading>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            @forelse ($inzeraty as $inzerat)
+                <a href="#" class="block">
+                <flux:card class="p-0 overflow-hidden">
+                    <div class="relative h-40 w-full bg-zinc-200 dark:bg-zinc-700">
+                        @if ($inzerat->obalka)
+                            <img
+                                src="{{ \Illuminate\Support\Facades\Storage::url($inzerat->obalka->cesta_k_souboru) }}"
+                                alt="{{ $inzerat->nazev }}"
+                                class="h-40 w-full object-cover"
+                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                            >
+                        @endif
+                        <div class="{{ $inzerat->obalka ? 'hidden' : 'flex' }} h-40 w-full items-center justify-center">
+                            <flux:icon name="photo" class="size-10 text-zinc-400" />
+                        </div>
+                    </div>
+
+                    <div class="p-4">
+                        <flux:heading size="sm" class="truncate">{{ $inzerat->nazev }}</flux:heading>
+                        <flux:text class="mt-1 text-lg font-bold">{{ number_format($inzerat->cena, 0, ',', ' ') }} Kč</flux:text>
+                        <flux:text class="mt-1 text-sm text-zinc-500">{{ $inzerat->stav_ucebnice_label }}</flux:text>
+                        <flux:text class="mt-1 text-sm text-zinc-500">Prodává: {{ $inzerat->user->name }}</flux:text>
+                    </div>
+                </flux:card>
+                </a>
+            @empty
+                <flux:text>Zatím žádné inzeráty.</flux:text>
+            @endforelse
         </div>
     </div>
 </x-layouts::app>

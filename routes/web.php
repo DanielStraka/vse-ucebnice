@@ -5,8 +5,10 @@ use App\Http\Controllers\Admin\InzeratyController;
 use App\Http\Controllers\Admin\PredmetyController;
 use App\Http\Controllers\Admin\UzivateleController;
 use App\Http\Middleware\EnsureUserIsAdministrator;
+use App\Http\Controllers\HomeController;
 
-Route::view('/', 'home')->name('home');
+
+Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::redirect('dashboard', '/');
 
 Route::middleware(['auth', 'verified'])->group(function () {
