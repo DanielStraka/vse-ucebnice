@@ -3,12 +3,14 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 use App\Models\Predmet;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 
 class PredmetyController extends Controller
 {
-    public function index(Request $request)
+    public function index(Request $request): View
     {
         $search = $request->get('search');
 
@@ -28,7 +30,7 @@ class PredmetyController extends Controller
         ]);
     }
 
-    public function destroy(Predmet $predmet)
+    public function destroy(Predmet $predmet): RedirectResponse
     {
         if ($predmet->inzeraty()->exists()) {
             return back()->with('error', 'Předmět nelze smazat, má přiřazené inzeráty.');

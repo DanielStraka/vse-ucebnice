@@ -1,13 +1,13 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\InzeratyController;
 use App\Http\Controllers\Admin\PredmetyController;
 use App\Http\Controllers\Admin\UzivateleController;
-use App\Http\Middleware\EnsureUserIsAdministrator;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InzeratController;
-
+use App\Http\Middleware\EnsureUserIsAdministrator;
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\MojeUcebniceController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::redirect('dashboard', '/');
@@ -15,12 +15,15 @@ Route::get('inzeraty/{inzerat}', [InzeratController::class, 'show'])->name('inze
 
 Route::middleware(['auth', 'verified'])->group(function () {
 
+    Route::get('moje-ucebnice', [MojeUcebniceController::class, 'index'])->name('moje-ucebnice.index');
+    Route::patch('moje-ucebnice/{inzerat}/stav', [MojeUcebniceController::class, 'zmenitStav'])->name('moje-ucebnice.stav');
 
     Route::middleware(EnsureUserIsAdministrator::class)->prefix('admin')->name('admin.')->group(function () {
         Route::get('uzivatele', [UzivateleController::class, 'index'])->name('uzivatele.index');
         Route::get('inzeraty', [InzeratyController::class, 'index'])->name('inzeraty.index');
         Route::get('predmety', [PredmetyController::class, 'index'])->name('predmety.index');
         Route::delete('predmety/{predmet}', [PredmetyController::class, 'destroy'])->name('predmety.destroy');
+
     });
 
 });

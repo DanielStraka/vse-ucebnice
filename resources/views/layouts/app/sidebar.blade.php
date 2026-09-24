@@ -16,7 +16,7 @@
                 {{ __('Hlavní stránka') }}
             </flux:sidebar.item>
 
-            <flux:sidebar.item icon="book-open" :href="auth()->check() ? '#' : route('login')" wire:navigate>
+            <flux:sidebar.item icon="book-open" :href="route('moje-ucebnice.index')" :current="request()->routeIs('moje-ucebnice.*')" wire:navigate>
                 {{ __('Moje inzeráty') }}
             </flux:sidebar.item>
         </flux:sidebar.group>
