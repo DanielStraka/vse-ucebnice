@@ -4,7 +4,7 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             @forelse ($inzeraty as $inzerat)
-                <a href="#" class="block">
+                <a href="{{ route('inzeraty.show', $inzerat) }}" class="block">
                 <flux:card class="p-0 overflow-hidden">
                     <div class="relative h-40 w-full bg-zinc-200 dark:bg-zinc-700">
                         @if ($inzerat->obalka)

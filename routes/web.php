@@ -6,10 +6,12 @@ use App\Http\Controllers\Admin\PredmetyController;
 use App\Http\Controllers\Admin\UzivateleController;
 use App\Http\Middleware\EnsureUserIsAdministrator;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\InzeratController;
 
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::redirect('dashboard', '/');
+Route::get('inzeraty/{inzerat}', [InzeratController::class, 'show'])->name('inzeraty.show');
 
 Route::middleware(['auth', 'verified'])->group(function () {
 
