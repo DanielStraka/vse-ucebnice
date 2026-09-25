@@ -5,9 +5,9 @@ use App\Http\Controllers\Admin\PredmetyController;
 use App\Http\Controllers\Admin\UzivateleController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InzeratController;
+use App\Http\Controllers\MojeUcebniceController;
 use App\Http\Middleware\EnsureUserIsAdministrator;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\MojeUcebniceController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::redirect('dashboard', '/');
