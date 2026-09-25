@@ -2,14 +2,18 @@
     <div class="p-6">
         <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
             <flux:heading size="xl">Administrace předmětů</flux:heading>
-
-            <form method="POST" action="{{ route('admin.predmety.smazat-nepouzite') }}" onsubmit="return confirm('Opravdu smazat všechny předměty bez inzerátů (celkem {{ $pocetNepouzitych }})? Tuto akci nelze vrátit.')">
+            <div class="flex flex-wrap items-center gap-2">
+                <flux:button variant="primary" icon="plus" :href="route('admin.predmety.create')" wire:navigate>
+                    Přidat předměty
+                </flux:button>
+                <form method="POST" action="{{ route('admin.predmety.smazat-nepouzite') }}" onsubmit="return confirm('Opravdu smazat všechny předměty bez inzerátů (celkem {{ $pocetNepouzitych }})? Tuto akci nelze vrátit.')">
                 @csrf
                 @method('DELETE')
                 <flux:button type="submit" variant="danger" icon="trash" :disabled="$pocetNepouzitych === 0">
                     Smazat nepoužité ({{ $pocetNepouzitych }})
                 </flux:button>
-            </form>
+                </form>
+            </div>
         </div>
 
         @if (session('status'))

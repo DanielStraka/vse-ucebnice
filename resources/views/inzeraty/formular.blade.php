@@ -65,7 +65,7 @@
                             <flux:checkbox
                                 name="predmety[]"
                                 :value="$predmet->id"
-                                :label="$predmet->kod_predmetu.' · '.$predmet->nazev_predmetu"
+                                :label="'['.$predmet->kod_predmetu.'] '.$predmet->nazev_predmetu"
                                 :checked="in_array($predmet->id, old('predmety', $vybranePredmety))"
                             />
                         </div>

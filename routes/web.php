@@ -30,6 +30,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('predmety', [PredmetyController::class, 'index'])->name('predmety.index');
         Route::delete('predmety/nepouzite', [PredmetyController::class, 'smazatNepouzite'])->name('predmety.smazat-nepouzite');
         Route::delete('predmety/{predmet}', [PredmetyController::class, 'destroy'])->whereNumber('predmet')->name('predmety.destroy');
+        Route::get('predmety/pridat', [PredmetyController::class, 'create'])->name('predmety.create');
+        Route::post('predmety', [PredmetyController::class, 'store'])->name('predmety.store');
 
     });
 
