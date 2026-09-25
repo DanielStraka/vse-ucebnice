@@ -15,7 +15,7 @@
             <flux:table.row>
                 <flux:table.cell>
                     <img
-                        src="{{ $inzerat->obalka ? \Illuminate\Support\Facades\Storage::url($inzerat->obalka->cesta_k_souboru) : asset('images/placeholder-ucebnice.svg') }}"
+                        src="{{ $inzerat->obalka ? $inzerat->obalka->url : asset('images/placeholder-ucebnice.svg') }}"
                         alt="{{ $inzerat->nazev }}"
                         class="size-16 rounded-lg object-cover"
                         onerror="this.onerror = null; this.src = '{{ asset('images/placeholder-ucebnice.svg') }}'"

@@ -8,7 +8,7 @@
                 <flux:card class="h-full overflow-hidden p-0 transition-shadow hover:shadow-md">
                     <div class="relative aspect-[5/5] w-full bg-zinc-200 dark:bg-zinc-700">
                         @if ($inzerat->obalka)
-                            <img src="{{ \Illuminate\Support\Facades\Storage::url($inzerat->obalka->cesta_k_souboru) }}"  alt="{{ $inzerat->nazev }}"  class="absolute inset-0 h-full w-full object-cover"  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <img src="{{ $inzerat->obalka->url }}"  alt="{{ $inzerat->nazev }}"  class="absolute inset-0 h-full w-full object-cover"  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         @endif
                         <div class="{{ $inzerat->obalka ? 'hidden' : 'flex' }} absolute inset-0 items-center justify-center">
                             <flux:icon name="photo" class="size-10 text-zinc-400" />

@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 
 class Fotografie extends Model
 {
@@ -21,5 +22,15 @@ class Fotografie extends Model
     public function inzerat(): BelongsTo
     {
         return $this->belongsTo(Inzerat::class);
+    }
+
+    /**
+     * @return Attribute<string, never>
+     */
+    protected function url(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => asset('storage/'.$this->cesta_k_souboru),
+        );
     }
 }

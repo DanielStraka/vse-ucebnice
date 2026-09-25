@@ -13,7 +13,7 @@
                                 <flux:icon name="photo" class="size-10 text-zinc-400" />
                             </div>
                             <img
-                                src="{{ \Illuminate\Support\Facades\Storage::url($foto->cesta_k_souboru) }}"
+                                src="{{ $foto->url }}"
                                 alt="{{ $inzerat->nazev }}"
                                 class="absolute inset-0 h-full w-full object-cover"
                                 onerror="this.style.display='none'"

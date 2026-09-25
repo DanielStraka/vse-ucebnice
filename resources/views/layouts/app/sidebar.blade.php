@@ -12,6 +12,10 @@
 
     <flux:sidebar.nav>
         <flux:sidebar.group :heading="__('Platform')" class="grid">
+            <flux:button variant="primary" icon="plus" :href="route('inzeraty.create')" wire:navigate class="my-2 w-full">
+                {{ __('Vytvořit inzerát') }}
+            </flux:button>
+
             <flux:sidebar.item icon="home" :href="route('home')" :current="request()->routeIs('home')" wire:navigate>
                 {{ __('Hlavní stránka') }}
             </flux:sidebar.item>

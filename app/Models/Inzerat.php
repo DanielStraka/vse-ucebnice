@@ -11,6 +11,13 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Inzerat extends Model
 {
+    public const STAVY_UCEBNICE = [
+        'nova' => 'Nová',
+        'jako nova' => 'Jako nová',
+        'pouzita' => 'Použitá',
+        'opotrebovana' => 'Opotřebovaná',
+    ];
+
     protected $table = 'inzeraty';
 
     protected $fillable = [
@@ -60,13 +67,7 @@ class Inzerat extends Model
     protected function stavUcebniceLabel(): Attribute
     {
         return Attribute::make(
-            get: fn () => match ($this->stav_ucebnice) {
-                'nova' => 'Nová',
-                'jako nova' => 'Jako nová',
-                'pouzita' => 'Použitá',
-                'opotrebovana' => 'Opotřebovaná',
-                default => 'Stav neuveden',
-            },
+            get: fn () => self::STAVY_UCEBNICE[$this->stav_ucebnice ?? ''] ?? 'Stav neuveden',
         );
     }
 }

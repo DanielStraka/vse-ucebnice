@@ -11,12 +11,15 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::redirect('dashboard', '/');
-Route::get('inzeraty/{inzerat}', [InzeratController::class, 'show'])->name('inzeraty.show');
+Route::get('inzeraty/{inzerat}', [InzeratController::class, 'show'])->whereNumber('inzerat')->name('inzeraty.show');
 
 Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::get('moje-ucebnice', [MojeUcebniceController::class, 'index'])->name('moje-ucebnice.index');
     Route::patch('moje-ucebnice/{inzerat}/stav', [MojeUcebniceController::class, 'zmenitStav'])->name('moje-ucebnice.stav');
+
+    Route::get('inzeraty/vytvorit', [InzeratController::class, 'create'])->name('inzeraty.create');
+    Route::post('inzeraty', [InzeratController::class, 'store'])->name('inzeraty.store');
 
     Route::middleware(EnsureUserIsAdministrator::class)->prefix('admin')->name('admin.')->group(function () {
         Route::get('uzivatele', [UzivateleController::class, 'index'])->name('uzivatele.index');
