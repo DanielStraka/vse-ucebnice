@@ -20,6 +20,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::get('inzeraty/vytvorit', [InzeratController::class, 'create'])->name('inzeraty.create');
     Route::post('inzeraty', [InzeratController::class, 'store'])->name('inzeraty.store');
+    Route::get('inzeraty/{inzerat}/upravit', [InzeratController::class, 'edit'])->name('inzeraty.edit');
+    Route::put('inzeraty/{inzerat}', [InzeratController::class, 'update'])->name('inzeraty.update');
+    Route::delete('inzeraty/{inzerat}', [InzeratController::class, 'destroy'])->name('inzeraty.destroy');
 
     Route::middleware(EnsureUserIsAdministrator::class)->prefix('admin')->name('admin.')->group(function () {
         Route::get('uzivatele', [UzivateleController::class, 'index'])->name('uzivatele.index');

@@ -1,4 +1,4 @@
-<x-layouts::app :title="__('Moje učebnice')">
+<x-layouts::app :title="__('Moje inzeráty')">
     <div class="p-6">
         <flux:heading size="xl" class="mb-6">Moje učebnice</flux:heading>
 

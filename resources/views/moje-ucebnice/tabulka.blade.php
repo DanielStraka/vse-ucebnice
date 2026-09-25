@@ -32,7 +32,7 @@
                 </flux:table.cell>
                 <flux:table.cell>
                     <div class="flex flex-wrap items-center gap-2">
-                        <flux:button size="sm" variant="ghost">Upravit</flux:button>
+                        <flux:button size="sm" variant="ghost" :href="route('inzeraty.edit', $inzerat)" wire:navigate>Upravit</flux:button>
 
                         <form method="POST" action="{{ route('moje-ucebnice.stav', $inzerat) }}">
                             @csrf
@@ -41,8 +41,11 @@
                                 {{ $inzerat->stav_inzeratu === 'aktivni' ? 'Označit jako prodané' : 'Označit jako aktivní' }}
                             </flux:button>
                         </form>
-
-                        <flux:button size="sm" variant="danger">Smazat</flux:button>
+                        <form method="POST" action="{{ route('inzeraty.destroy', $inzerat) }}" onsubmit="return confirm('Opravdu smazat tento inzerát? Tuto akci nelze vrátit.')">
+                            @csrf
+                            @method('DELETE')
+                            <flux:button size="sm" type="submit" variant="danger">Smazat</flux:button>
+                        </form>
                     </div>
                 </flux:table.cell>
             </flux:table.row>

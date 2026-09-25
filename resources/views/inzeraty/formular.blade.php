@@ -1,26 +1,29 @@
-<x-layouts::app :title="__('Vytvořit inzerát')">
+<x-layouts::app :title="$inzerat ? __('Upravit inzerát') : __('Vytvořit inzerát')">
     <div class="mx-auto max-w-3xl p-6">
-        <flux:heading size="xl" class="mb-6">Vytvořit inzerát</flux:heading>
+        <flux:heading size="xl" class="mb-6">{{ $inzerat ? 'Upravit inzerát' : 'Vytvořit inzerát' }}</flux:heading>
 
-        <form method="POST" action="{{ route('inzeraty.store') }}" enctype="multipart/form-data" class="space-y-4">
+        <form method="POST" action="{{ $inzerat ? route('inzeraty.update', $inzerat) : route('inzeraty.store') }}" enctype="multipart/form-data" class="space-y-4">
             @csrf
+            @if ($inzerat)
+                @method('PUT')
+            @endif
 
             <div class="flex flex-col gap-2">
                 <flux:label for="nazev">Název</flux:label>
-                <flux:input id="nazev" name="nazev" :value="old('nazev')" required maxlength="255" />
+                <flux:input id="nazev" name="nazev" :value="old('nazev', $inzerat?->nazev)" required maxlength="255" />
                 <x-chyba-pole pole="nazev" />
             </div>
 
             <div class="flex flex-col gap-2">
                 <flux:label for="popis">Popis</flux:label>
-                <flux:textarea id="popis" name="popis" rows="5">{{ old('popis') }}</flux:textarea>
+                <flux:textarea id="popis" name="popis" rows="5">{{ old('popis', $inzerat?->popis) }}</flux:textarea>
                 <x-chyba-pole pole="popis" />
             </div>
 
             <div class="grid grid-cols-1 items-start gap-x-6 gap-y-4 sm:grid-cols-2">
                 <div class="flex flex-col gap-2">
                     <flux:label for="cena">Cena [Kč]</flux:label>
-                    <flux:input id="cena" name="cena" type="number" :value="old('cena')" required min="0" step="1" />
+                    <flux:input id="cena" name="cena" type="number" :value="old('cena', $inzerat ? (int) $inzerat->cena : null)" required min="0" step="1" />
                     <x-chyba-pole pole="cena" />
                 </div>
 
@@ -29,7 +32,7 @@
                     <flux:select id="stav_ucebnice" name="stav_ucebnice">
                         <flux:select.option value="">Neuvádět</flux:select.option>
                         @foreach (\App\Models\Inzerat::STAVY_UCEBNICE as $hodnota => $popisek)
-                            <flux:select.option :value="$hodnota" :selected="old('stav_ucebnice') === $hodnota">
+                            <flux:select.option :value="$hodnota" :selected="old('stav_ucebnice', $inzerat?->stav_ucebnice) === $hodnota">
                                 {{ $popisek }}
                             </flux:select.option>
                         @endforeach
@@ -63,7 +66,7 @@
                                 name="predmety[]"
                                 :value="$predmet->id"
                                 :label="$predmet->kod_predmetu.' · '.$predmet->nazev_predmetu"
-                                :checked="in_array($predmet->id, old('predmety', []))"
+                                :checked="in_array($predmet->id, old('predmety', $vybranePredmety))"
                             />
                         </div>
                     @empty
@@ -77,7 +80,7 @@
             <div
                 class="flex flex-col gap-2"
                 x-data="{
-                    fotky: [],
+                    fotky: @js($fotky),
                     pridat(soubory) {
                         for (const soubor of soubory) {
                             if (this.fotky.length >= 5) break;
@@ -92,14 +95,20 @@
                         this.prepsatVstup();
                     },
                     odebrat(index) {
-                        URL.revokeObjectURL(this.fotky[index].nahled);
+                            const fotka = this.fotky[index];
+                            if (fotka.soubor) {
+                            URL.revokeObjectURL(fotka.nahled);
+                            }
                         this.fotky.splice(index, 1);
                         this.prepsatVstup();
                     },
                     prepsatVstup() {
                         const prenos = new DataTransfer();
-                        this.fotky.forEach((fotka) => prenos.items.add(fotka.soubor));
+                        this.fotky.filter((fotka) => fotka.soubor).forEach((fotka) => prenos.items.add(fotka.soubor));
                         this.$refs.odeslat.files = prenos.files;
+                    },
+                    klic(fotka) {
+                        return fotka.soubor ? 'n' + this.fotky.filter((f) => f.soubor).indexOf(fotka) : 'e' + fotka.id;
                     },
                 }"
             >
@@ -113,6 +122,7 @@
                     <template x-for="(fotka, index) in fotky" :key="fotka.nahled">
                         <div class="relative aspect-[3/4] overflow-hidden rounded-lg bg-zinc-200 dark:bg-zinc-700">
                             <img :src="fotka.nahled" alt="" class="h-full w-full object-cover">
+                            <input type="hidden" name="poradi[]" :value="klic(fotka)">
 
                             <span x-show="index === 0" class="absolute left-1.5 top-1.5 rounded bg-zinc-900/80 px-1.5 py-0.5 text-xs font-medium text-white">Obálka</span>
 
@@ -139,8 +149,13 @@
                 <x-chyba-pole :pole="['fotografie', 'fotografie.*']" />
             </div>
 
-            <div class="flex justify-end">
-                <flux:button type="submit" variant="primary" icon:trailing="plus">Zveřejnit inzerát</flux:button>
+            <div class="flex justify-end gap-2">
+                @if ($inzerat)
+                    <flux:button variant="ghost" :href="route('moje-ucebnice.index')" wire:navigate>Zrušit</flux:button>
+                @endif
+                <flux:button type="submit" variant="primary" icon:trailing="{{ $inzerat ? 'check' : 'plus' }}">
+                    {{ $inzerat ? 'Uložit změny' : 'Zveřejnit inzerát' }}
+                </flux:button>
             </div>
         </form>
     </div>
