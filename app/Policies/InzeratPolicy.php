@@ -14,6 +14,6 @@ class InzeratPolicy
 
     public function delete(User $user, Inzerat $inzerat): bool
     {
-        return $user->id === $inzerat->user_id;
+        return $user->id === $inzerat->user_id || $user->role === 'administrator';
     }
 }
