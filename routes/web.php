@@ -28,7 +28,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('uzivatele', [UzivateleController::class, 'index'])->name('uzivatele.index');
         Route::get('inzeraty', [InzeratyController::class, 'index'])->name('inzeraty.index');
         Route::get('predmety', [PredmetyController::class, 'index'])->name('predmety.index');
-        Route::delete('predmety/{predmet}', [PredmetyController::class, 'destroy'])->name('predmety.destroy');
+        Route::delete('predmety/nepouzite', [PredmetyController::class, 'smazatNepouzite'])->name('predmety.smazat-nepouzite');
+        Route::delete('predmety/{predmet}', [PredmetyController::class, 'destroy'])->whereNumber('predmet')->name('predmety.destroy');
 
     });
 

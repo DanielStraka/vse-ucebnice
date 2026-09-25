@@ -1,6 +1,28 @@
 <x-layouts::app :title="__('Administrace předmětů')">
     <div class="p-6">
-        <flux:heading size="xl" class="mb-6">Administrace předmětů</flux:heading>
+        <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+            <flux:heading size="xl">Administrace předmětů</flux:heading>
+
+            <form method="POST" action="{{ route('admin.predmety.smazat-nepouzite') }}" onsubmit="return confirm('Opravdu smazat všechny předměty bez inzerátů (celkem {{ $pocetNepouzitych }})? Tuto akci nelze vrátit.')">
+                @csrf
+                @method('DELETE')
+                <flux:button type="submit" variant="danger" icon="trash" :disabled="$pocetNepouzitych === 0">
+                    Smazat nepoužité ({{ $pocetNepouzitych }})
+                </flux:button>
+            </form>
+        </div>
+
+        @if (session('status'))
+            <div class="mb-6 rounded-lg bg-lime-100 px-4 py-3 text-sm text-lime-800 dark:bg-lime-900/40 dark:text-lime-300">
+                {{ session('status') }}
+            </div>
+        @endif
+
+        @if (session('error'))
+            <div class="mb-6 rounded-lg bg-red-100 px-4 py-3 text-sm text-red-800 dark:bg-red-900/40 dark:text-red-300">
+                {{ session('error') }}
+            </div>
+        @endif
 
         <form method="GET" action="{{ route('admin.predmety.index') }}" class="mb-6 flex items-center gap-2">
             <flux:input type="text" name="search" value="{{ $search }}" icon="magnifying-glass" placeholder="Hledat podle kódu nebo názvu…" class="max-w-sm" />

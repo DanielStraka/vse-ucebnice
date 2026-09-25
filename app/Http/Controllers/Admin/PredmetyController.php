@@ -27,6 +27,7 @@ class PredmetyController extends Controller
         return view('admin.predmety.index', [
             'predmety' => $predmety,
             'search' => $search,
+            'pocetNepouzitych' => Predmet::doesntHave('inzeraty')->count(),
         ]);
     }
 
@@ -39,5 +40,12 @@ class PredmetyController extends Controller
         $predmet->delete();
 
         return back()->with('status', 'Předmět byl smazán.');
+    }
+
+    public function smazatNepouzite(): RedirectResponse
+    {
+        $pocet = Predmet::doesntHave('inzeraty')->delete();
+
+        return back()->with('status', "Smazáno nepoužitých předmětů: {$pocet}.");
     }
 }
