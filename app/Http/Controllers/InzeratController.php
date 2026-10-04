@@ -58,6 +58,8 @@ class InzeratController extends Controller
 
     public function show(Inzerat $inzerat): View
     {
+        abort_if($inzerat->user->jeZablokovany() && ! auth()->user()?->jeAdministrator(), 404);
+
         $inzerat->load(['user', 'predmety', 'fotografie']);
 
         return view('inzeraty.show', [

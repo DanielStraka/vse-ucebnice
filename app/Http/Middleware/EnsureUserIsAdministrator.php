@@ -15,9 +15,7 @@ class EnsureUserIsAdministrator
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if ($request->user()?->role !== 'administrator') {
-            abort(403);
-        }
+        abort_unless($request->user()?->jeAdministrator(), 403);
 
         return $next($request);
     }

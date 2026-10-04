@@ -69,4 +69,14 @@ class User extends Authenticatable implements PasskeyUser
     {
         return $this->hasMany(Inzerat::class);
     }
+
+    public function jeAdministrator(): bool
+    {
+        return $this->role === 'administrator';
+    }
+
+    public function jeZablokovany(): bool
+    {
+        return $this->stav_uctu === 'zablokovany';
+    }
 }

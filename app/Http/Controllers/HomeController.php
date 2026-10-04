@@ -11,7 +11,7 @@ class HomeController extends Controller
     {
         return view('home', [
             'inzeraty' => Inzerat::with(['user', 'obalka'])
-                ->where('stav_inzeratu', 'aktivni')
+                ->whereHas('user', fn ($query) => $query->where('stav_uctu', 'aktivni'))
                 ->latest()
                 ->get(),
         ]);

@@ -25,7 +25,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::delete('inzeraty/{inzerat}', [InzeratController::class, 'destroy'])->name('inzeraty.destroy');
 
     Route::middleware(EnsureUserIsAdministrator::class)->prefix('admin')->name('admin.')->group(function () {
-        Route::get('uzivatele', [UzivateleController::class, 'index'])->name('uzivatele.index');
+        Route::middleware('password.confirm')->group(function () {
+            Route::get('uzivatele', [UzivateleController::class, 'index'])->name('uzivatele.index');
+            Route::patch('uzivatele/{uzivatel}/stav', [UzivateleController::class, 'zmenitStav'])->name('uzivatele.stav');
+            Route::patch('uzivatele/{uzivatel}/role', [UzivateleController::class, 'zmenitRoli'])->name('uzivatele.role');
+        });
         Route::get('inzeraty', [InzeratyController::class, 'index'])->name('inzeraty.index');
         Route::get('predmety', [PredmetyController::class, 'index'])->name('predmety.index');
         Route::delete('predmety/nepouzite', [PredmetyController::class, 'smazatNepouzite'])->name('predmety.smazat-nepouzite');
