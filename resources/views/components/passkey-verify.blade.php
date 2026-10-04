@@ -5,7 +5,7 @@
     'loadingLabel' => __('Authenticating...'),
     'separator' => __('Or continue with email'),
 ])
-
+@if (\Laravel\Fortify\Features::enabled(\Laravel\Fortify\Features::passkeys()))
 @assets
 @vite('resources/js/passkeys.js')
 @endassets
@@ -74,3 +74,4 @@
         </div>
     </template>
 </div>
+@endif

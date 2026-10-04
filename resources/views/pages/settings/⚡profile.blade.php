@@ -16,6 +16,8 @@ new #[Title('Profile settings')] class extends Component {
 
     public string $name = '';
     public string $email = '';
+    public string $telefon = '';
+    public bool $zobrazit_telefon = false;
 
     /**
      * Mount the component.
@@ -33,15 +35,30 @@ new #[Title('Profile settings')] class extends Component {
     {
         $user = Auth::user();
 
-        $validated = $this->validate($this->profileRules($user->id));
+        $this->telefon = $this->normalizovatTelefon($this->telefon) ?? '';
 
-        $user->fill($validated);
+        $validated = $this->validate([
+            ...$this->profileRules($user->id),
+            'telefon' => $this->telefonRules(),
+            'zobrazit_telefon' => ['boolean'],
+        ], [
+            'telefon.regex' => 'Telefon musí obsahovat 9 až 15 číslic, případně s předvolbou začínající znakem +.',
+        ]);
+
+        $user->fill([
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'telefon' => $this->telefon !== '' ? $this->telefon : null,
+            'zobrazit_telefon' => $this->telefon !== '' && $this->zobrazit_telefon,
+        ]);
 
         if ($user->isDirty('email')) {
             $user->email_verified_at = null;
         }
 
         $user->save();
+
+        $this->zobrazit_telefon = $user->zobrazit_telefon;
 
         Flux::toast(variant: 'success', text: __('Profile updated.'));
     }
@@ -55,7 +72,7 @@ new #[Title('Profile settings')] class extends Component {
         $user = Auth::user();
 
         if ($user->hasVerifiedEmail()) {
-            $this->redirectIntended(default: route('dashboard', absolute: false));
+            $this->redirectIntended(default: route('home', absolute: false));
 
             return;
         }
@@ -111,6 +128,13 @@ new #[Title('Profile settings')] class extends Component {
                     </div>
                 @endif
                 {{-- @end-chisel-email-verification --}}
+            </div>
+
+            <flux:input wire:model="telefon" :label="__('Telefon (nepovinné)')" type="tel" autocomplete="tel" placeholder="+420 123 456 789" />
+
+            <div>
+                <flux:checkbox wire:model="zobrazit_telefon" :label="__('Zobrazovat telefon u mých inzerátů')" />
+                <flux:text class="mt-2 text-sm">Telefon uvidí jen přihlášení uživatelé, a to pouze když je jeho zobrazení zapnuté.</flux:text>
             </div>
 
             <div class="flex items-center gap-4">
