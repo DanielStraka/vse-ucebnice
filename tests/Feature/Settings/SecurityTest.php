@@ -87,13 +87,13 @@ test('password can be updated', function () {
 
     $response = Livewire::test('pages::settings.security')
         ->set('current_password', 'password')
-        ->set('password', 'new-password')
-        ->set('password_confirmation', 'new-password')
+        ->set('password', 'nove-Heslo123!')
+        ->set('password_confirmation', 'nove-Heslo123!')
         ->call('updatePassword');
 
     $response->assertHasNoErrors();
 
-    expect(Hash::check('new-password', $user->refresh()->password))->toBeTrue();
+    expect(Hash::check('nove-Heslo123!', $user->refresh()->password))->toBeTrue();
 });
 
 test('correct password must be provided to update password', function () {

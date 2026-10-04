@@ -28,7 +28,7 @@ trait ProfileValidationRules
      */
     protected function nameRules(): array
     {
-        return ['required', 'string', 'max:255'];
+        return ['required', 'string', 'min:2', 'max:255'];
     }
 
     /**
@@ -47,5 +47,25 @@ trait ProfileValidationRules
                 ? Rule::unique(User::class)
                 : Rule::unique(User::class)->ignore($userId),
         ];
+    }
+
+    /**
+     * Get the validation rules used to validate user phone numbers.
+     *
+     * @return array<int, ValidationRule|array<mixed>|string>
+     */
+    protected function telefonRules(): array
+    {
+        return ['nullable', 'string', 'regex:/^\+?[0-9]{9,15}$/'];
+    }
+
+    /**
+     * Remove spaces from a phone number; an empty value becomes null.
+     */
+    protected function normalizovatTelefon(?string $telefon): ?string
+    {
+        $telefon = preg_replace('/\s+/', '', (string) $telefon);
+
+        return $telefon === null || $telefon === '' ? null : $telefon;
     }
 }

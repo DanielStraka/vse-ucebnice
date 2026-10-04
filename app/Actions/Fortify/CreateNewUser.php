@@ -19,15 +19,23 @@ class CreateNewUser implements CreatesNewUsers
      */
     public function create(array $input): User
     {
-        Validator::make($input, [
+        $telefon = $this->normalizovatTelefon($input['telefon'] ?? null);
+
+        Validator::make([...$input, 'telefon' => $telefon], [
             ...$this->profileRules(),
+            'telefon' => $this->telefonRules(),
+            'zobrazit_telefon' => ['nullable', 'boolean'],
             'password' => $this->passwordRules(),
+        ], [
+            'telefon.regex' => 'Telefon musí obsahovat 9 až 15 číslic, případně s předvolbou začínající znakem +.',
         ])->validate();
 
         return User::create([
             'name' => $input['name'],
             'email' => $input['email'],
             'password' => $input['password'],
+            'telefon' => $telefon,
+            'zobrazit_telefon' => $telefon !== null && ! empty($input['zobrazit_telefon']),
         ]);
     }
 }

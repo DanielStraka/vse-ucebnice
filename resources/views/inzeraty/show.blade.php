@@ -73,7 +73,7 @@
                                 Napsat email
                             </flux:button>
 
-                            @if ($inzerat->user->telefon)
+                            @if ($inzerat->user->telefon && $inzerat->user->zobrazit_telefon)
                                 <flux:button class="w-full" href="tel:{{ str_replace(' ', '', $inzerat->user->telefon) }}">
                                     {{ $inzerat->user->telefon }}
                                 </flux:button>

@@ -30,6 +30,24 @@
                 placeholder="email@example.com"
             />
 
+            <!-- Telefon -->
+            <flux:input
+                name="telefon"
+                :label="__('Telefon (nepovinné)')"
+                :value="old('telefon')"
+                type="tel"
+                autocomplete="tel"
+                placeholder="+420 123 456 789"
+            />
+
+            <flux:checkbox
+                name="zobrazit_telefon"
+                value="1"
+                :label="__('Zobrazovat telefon u mých inzerátů')"
+                :checked="(bool) old('zobrazit_telefon')"
+            />
+
+
             <!-- Password -->
             <flux:input
                 name="password"
@@ -41,6 +59,7 @@
                 passwordrules="{{ \Illuminate\Validation\Rules\Password::defaults()->toPasswordRulesString() }}"
                 viewable
             />
+
 
             <!-- Confirm Password -->
             <flux:input
