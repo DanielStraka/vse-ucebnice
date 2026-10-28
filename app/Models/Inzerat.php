@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -69,5 +70,14 @@ class Inzerat extends Model
         return Attribute::make(
             get: fn () => self::STAVY_UCEBNICE[$this->stav_ucebnice ?? ''] ?? 'Stav neuveden',
         );
+    }
+
+    /**
+     * @param  Builder<Inzerat>  $query
+     */
+    public function scopeVerejne(Builder $query): void
+    {
+        $query->where('stav_inzeratu', 'aktivni')
+            ->whereHas('user', fn ($uzivatel) => $uzivatel->where('stav_uctu', 'aktivni'));
     }
 }
