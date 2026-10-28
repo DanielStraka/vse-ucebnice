@@ -37,7 +37,7 @@
                     <div class="mt-3 flex flex-wrap gap-x-4 gap-y-1">
                         @foreach ($inzerat->predmety as $predmet)
 
-                            <a href="#" class="text-sm text-zinc-500 underline underline-offset-2 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-white">
+                            <a href="{{ route('home', ['predmety' => [$predmet->kod_predmetu]]) }}" wire:navigate class="text-sm text-zinc-500 underline underline-offset-2 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-white">
                                 [{{ $predmet->kod_predmetu }}]   {{ $predmet->nazev_predmetu }}
                             </a>
                         @endforeach
