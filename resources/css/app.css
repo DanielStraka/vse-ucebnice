@@ -64,6 +64,14 @@ select:focus[data-flux-control] {
     @apply outline-hidden ring-2 ring-accent;
 }
 
+html:not(.dark) [data-flux-sidebar-item]:not([data-current]) {
+    color: var(--color-zinc-800);
+}
+
+html:not(.dark) [data-flux-sidebar-group] > .text-zinc-400 {
+    color: var(--color-zinc-500);
+}
+
 /* \[:where(&)\]:size-4 {
     @apply size-4;
 } */
