@@ -100,7 +100,7 @@ class VypisInzeratu extends Component
             ->when($this->razeni === 'nejdrazsi', fn ($query) => $query->orderByDesc('cena'))
             ->latest()
             ->orderByDesc('id')
-            ->paginate(1);
+            ->paginate(24);
 
         return view('livewire.vypis-inzeratu', [
             'inzeraty' => $inzeraty,

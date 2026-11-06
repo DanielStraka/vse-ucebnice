@@ -49,7 +49,7 @@
     @auth
         <x-desktop-user-menu class="hidden lg:block" :name="auth()->user()->name" />
     @else
-        <div class="hidden lg:flex items-center gap-2 p-4">
+        <div class="hidden lg:flex flex-col gap-2">
             <flux:button :href="route('login')" wire:navigate class="w-full">{{ __('Log in') }}</flux:button>
             <flux:button :href="route('register')" variant="primary" wire:navigate class="w-full">{{ __('Sign up') }}</flux:button>
         </div>
