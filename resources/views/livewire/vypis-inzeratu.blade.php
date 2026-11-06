@@ -155,11 +155,7 @@
             </div>
 
             @if ($inzeraty->hasPages())
-                <div class="mt-8 flex items-center justify-between gap-4">
-                    <flux:button wire:click="previousPage" x-on:click="window.scrollTo({ top: 0, behavior: 'smooth' })" :disabled="$inzeraty->onFirstPage()" size="sm" icon="chevron-left">Předchozí</flux:button>
-                    <flux:text class="text-sm">Strana {{ $inzeraty->currentPage() }} z {{ $inzeraty->lastPage() }}</flux:text>
-                    <flux:button wire:click="nextPage" x-on:click="window.scrollTo({ top: 0, behavior: 'smooth' })" :disabled="! $inzeraty->hasMorePages()" size="sm" icon:trailing="chevron-right">Další</flux:button>
-                </div>
+                <flux:pagination :paginator="$inzeraty" scroll-to class="mt-8" />
             @endif
         @endif
     </div>
