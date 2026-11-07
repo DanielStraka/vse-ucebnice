@@ -46,7 +46,7 @@ class InzeratController extends Controller
             if (is_array($fotografie)) {
                 foreach ($fotografie as $poradi => $soubor) {
                     $inzerat->fotografie()->create([
-                        'cesta_k_souboru' => $soubor->store("inzeraty/{$inzerat->id}", 'public'),
+                        'cesta_k_souboru' => $soubor->store("inzeraty/{$inzerat->id}"),
                         'poradi' => $poradi,
                     ]);
                 }
@@ -116,7 +116,7 @@ class InzeratController extends Controller
                     $foto?->update(['poradi' => $pozice]);
                 } elseif (isset($noveSoubory[$cislo])) {
                     $foto = $inzerat->fotografie()->create([
-                        'cesta_k_souboru' => $noveSoubory[$cislo]->store("inzeraty/{$inzerat->id}", 'public'),
+                        'cesta_k_souboru' => $noveSoubory[$cislo]->store("inzeraty/{$inzerat->id}"),
                         'poradi' => $pozice,
                     ]);
                 } else {
@@ -134,7 +134,7 @@ class InzeratController extends Controller
             return $odebrane->pluck('cesta_k_souboru')->all();
         });
 
-        Storage::disk('public')->delete($odebraneSoubory);
+        Storage::delete($odebraneSoubory);
 
         return redirect()->route('moje-ucebnice.index')->with('status', 'Změny byly uloženy.');
     }
@@ -146,7 +146,7 @@ class InzeratController extends Controller
         $slozka = "inzeraty/{$inzerat->id}";
 
         $inzerat->delete();
-        Storage::disk('public')->deleteDirectory($slozka);
+        Storage::deleteDirectory($slozka);
 
         return back()->with('status', 'Inzerát byl smazán.');
     }
