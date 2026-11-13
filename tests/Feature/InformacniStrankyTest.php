@@ -13,3 +13,10 @@ test('stránka Ochrana osobních údajů se zobrazí i s přehledem cookies', fu
         ->assertSee('Kdo údaje zpracovává')
         ->assertSee('XSRF-TOKEN');
 });
+
+test('patička obsahuje odkazy na informační stránky', function () {
+    $this->get(route('o-nas'))
+        ->assertOk()
+        ->assertSee(route('ochrana-udaju'))
+        ->assertSee('Nejde o oficiální službu');
+});
