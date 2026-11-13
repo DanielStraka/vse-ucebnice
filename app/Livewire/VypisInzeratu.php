@@ -50,6 +50,18 @@ class VypisInzeratu extends Component
         $this->resetPage();
     }
 
+    public function odebratPredmet(string $kod): void
+    {
+        $this->predmety = array_values(array_diff($this->predmety, [$kod]));
+        $this->resetPage();
+    }
+
+    public function odebratStav(string $stav): void
+    {
+        $this->stavy = array_values(array_diff($this->stavy, [$stav]));
+        $this->resetPage();
+    }
+
     #[Computed]
     public function jeFiltrovano(): bool
     {

@@ -43,7 +43,6 @@
             @endif
         @endauth
     </flux:sidebar.nav>
-    <div id="filtry-inzeratu"></div>
     <flux:spacer />
 
     @auth
