@@ -22,7 +22,7 @@
 
         <flux:separator class="md:hidden" />
 
-        <div class="max-w-6xl flex-1 space-y-10 max-md:pt-6">
+        <div class="min-w-0 max-w-4xl flex-1 space-y-10 self-stretch max-md:pt-6">
             <section id="spravce" class="space-y-3">
                 <flux:heading size="xl" level="2">Kdo údaje zpracovává</flux:heading>
                 <flux:text size="lg">

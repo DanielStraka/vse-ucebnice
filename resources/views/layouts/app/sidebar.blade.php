@@ -16,7 +16,11 @@
                 {{ __('Vytvořit inzerát') }}
             </flux:button>
 
-            <flux:sidebar.item icon="squares-2x2" :href="route('home')" :current="request()->routeIs('home')" wire:navigate>
+            <flux:sidebar.item icon="home" :href="route('home')" wire:navigate>
+                {{ __('Úvod') }}
+            </flux:sidebar.item>
+
+            <flux:sidebar.item icon="squares-2x2" :href="route('inzeraty.index')" :current="request()->routeIs('inzeraty.index')" wire:navigate>
                 {{ __('Nabídka inzerátů') }}
             </flux:sidebar.item>
 

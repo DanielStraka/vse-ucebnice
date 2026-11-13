@@ -10,6 +10,7 @@ use App\Http\Middleware\EnsureUserIsAdministrator;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::view('inzeraty', 'inzeraty.index')->name('inzeraty.index');
 Route::redirect('dashboard', '/');
 Route::get('inzeraty/{inzerat}', [InzeratController::class, 'show'])->whereNumber('inzerat')->name('inzeraty.show');
 Route::view('o-nas', 'o-nas')->name('o-nas');

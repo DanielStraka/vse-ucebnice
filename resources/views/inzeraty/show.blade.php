@@ -1,6 +1,6 @@
 <x-layouts::app :title="$inzerat->nazev">
     <div class="mx-auto max-w-6xl p-6">
-        <a href="{{ route('home') }}" wire:navigate class="inline-flex items-center gap-1 text-sm text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-white">
+        <a href="{{ route('inzeraty.index') }}" wire:navigate class="inline-flex items-center gap-1 text-sm text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-white">
             <flux:icon name="arrow-left" class="size-4" />
             Zpět na učebnice
         </a>
@@ -37,7 +37,7 @@
                     <div class="mt-3 flex flex-wrap gap-x-4 gap-y-1">
                         @foreach ($inzerat->predmety as $predmet)
 
-                            <a href="{{ route('home', ['predmety' => [$predmet->kod_predmetu]]) }}" wire:navigate class="text-sm text-zinc-500 underline underline-offset-2 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-white">
+                            <a href="{{ route('inzeraty.index', ['predmety' => [$predmet->kod_predmetu]]) }}" wire:navigate class="text-sm text-zinc-500 underline underline-offset-2 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-white">
                                 [{{ $predmet->kod_predmetu }}]   {{ $predmet->nazev_predmetu }}
                             </a>
                         @endforeach

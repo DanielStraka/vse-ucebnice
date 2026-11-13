@@ -5,7 +5,6 @@ namespace App\Livewire;
 use App\Models\Inzerat;
 use App\Models\Predmet;
 use Illuminate\Contracts\View\View;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Url;
@@ -79,13 +78,7 @@ class VypisInzeratu extends Component
     #[Computed]
     public function nabidkaPredmetu(): Collection
     {
-        $verejneInzeraty = Inzerat::query()->verejne()->select('inzeraty.id');
-
-        return Predmet::query()
-            ->whereHas('inzeraty', fn (Builder $inzerat) => $inzerat->whereIn('inzeraty.id', $verejneInzeraty))
-            ->withCount(['inzeraty' => fn (Builder $inzerat) => $inzerat->whereIn('inzeraty.id', $verejneInzeraty)])
-            ->orderBy('kod_predmetu')
-            ->get();
+        return Predmet::query()->nabizene()->get();
     }
 
     public function render(): View

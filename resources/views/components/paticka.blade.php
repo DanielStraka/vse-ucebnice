@@ -1,4 +1,4 @@
-<flux:footer class="border-t border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
+<flux:footer {{ $attributes->class('border-t border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900') }}>
     <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1.5fr]">
         <div class="space-y-3">
             <x-app-logo href="{{ route('home') }}" wire:navigate />
@@ -9,7 +9,7 @@
 
         <nav aria-label="Odkazy v patičce" class="flex flex-col items-start gap-2 text-sm">
             <flux:heading level="2">Odkazy</flux:heading>
-            <flux:link variant="subtle" :href="route('home')" wire:navigate>Inzeráty</flux:link>
+            <flux:link variant="subtle" :href="route('inzeraty.index')" wire:navigate>Inzeráty</flux:link>
             <flux:link variant="subtle" :href="route('inzeraty.create')" wire:navigate>Vytvořit inzerát</flux:link>
             <flux:link variant="subtle" :href="route('o-nas')" wire:navigate>O nás</flux:link>
         </nav>
