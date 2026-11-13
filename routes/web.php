@@ -12,6 +12,8 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::redirect('dashboard', '/');
 Route::get('inzeraty/{inzerat}', [InzeratController::class, 'show'])->whereNumber('inzerat')->name('inzeraty.show');
+Route::view('o-nas', 'o-nas')->name('o-nas');
+Route::view('ochrana-osobnich-udaju', 'ochrana-udaju')->name('ochrana-udaju');
 
 Route::middleware(['auth', 'verified'])->group(function () {
 

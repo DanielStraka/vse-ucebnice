@@ -1,0 +1,15 @@
+<?php
+
+test('stránka O nás se zobrazí', function () {
+    $this->get(route('o-nas'))
+        ->assertOk()
+        ->assertSee('Proč vznikl')
+        ->assertSee('Plány do budoucna');
+});
+
+test('stránka Ochrana osobních údajů se zobrazí i s přehledem cookies', function () {
+    $this->get(route('ochrana-udaju'))
+        ->assertOk()
+        ->assertSee('Kdo údaje zpracovává')
+        ->assertSee('XSRF-TOKEN');
+});

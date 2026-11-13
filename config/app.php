@@ -123,4 +123,15 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Kontaktní e-mail
+    |--------------------------------------------------------------------------
+    |
+    | E-mail zobrazený v patičce a na stránkách O nás a Ochrana osobních údajů.
+    |
+    */
+
+    'contact_email' => env('APP_CONTACT_EMAIL', 'straka.d8@gmail.com'),
+
 ];
