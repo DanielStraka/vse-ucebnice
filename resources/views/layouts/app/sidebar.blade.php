@@ -16,12 +16,16 @@
                 {{ __('Vytvořit inzerát') }}
             </flux:button>
 
-            <flux:sidebar.item icon="home" :href="route('home')" :current="request()->routeIs('home')" wire:navigate>
-                {{ __('Hlavní stránka') }}
+            <flux:sidebar.item icon="squares-2x2" :href="route('home')" :current="request()->routeIs('home')" wire:navigate>
+                {{ __('Nabídka inzerátů') }}
             </flux:sidebar.item>
 
             <flux:sidebar.item icon="book-open" :href="route('moje-ucebnice.index')" :current="request()->routeIs('moje-ucebnice.*')" wire:navigate>
                 {{ __('Moje inzeráty') }}
+            </flux:sidebar.item>
+
+            <flux:sidebar.item icon="information-circle" :href="route('o-nas')" :current="request()->routeIs('o-nas')" wire:navigate>
+                {{ __('O nás') }}
             </flux:sidebar.item>
         </flux:sidebar.group>
 
