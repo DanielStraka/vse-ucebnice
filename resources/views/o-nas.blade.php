@@ -20,10 +20,10 @@
         <section class="space-y-3">
             <flux:heading size="xl" level="2">Plány do budoucna</flux:heading>
             <flux:text size="lg">
-                Web chceme dál rozvíjet. Do dalších verzí zvažujeme zobrazení průměrné ceny podobných inzerátů, podle které snadno poznáte výhodnou nabídku.
+                ...
             </flux:text>
             <flux:text size="lg">
-                Uvažujeme také o hodnocení a ověření identity prodávajících, aby bylo jasnější, komu můžete důvěřovat.
+                ...
             </flux:text>
         </section>
 

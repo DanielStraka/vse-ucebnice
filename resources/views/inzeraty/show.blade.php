@@ -51,42 +51,7 @@
 
                 <hr class="my-6 border-zinc-200 dark:border-zinc-700">
             </div>
-            <div>
-                <flux:card>
-                    <p class="text-4xl font-bold text-zinc-900 dark:text-white">
-                        {{ number_format($inzerat->cena, 0, ',', ' ') }} <span class="text-xl">Kč</span>
-                    </p>
-                    <flux:text class="mt-1 text-sm">
-                        Zveřejněno {{ $inzerat->created_at->timezone('Europe/Prague')->format('d.m.Y H:i') }}
-                    </flux:text>
-
-                    <hr class="my-4 border-zinc-200 dark:border-zinc-700">
-
-                    <div class="flex items-center gap-3">
-                        <flux:avatar :name="$inzerat->user->name" :initials="$inzerat->user->initials()" />
-                        <flux:heading>{{ $inzerat->user->name }}</flux:heading>
-                    </div>
-
-                    <div class="mt-4 space-y-2 rounded-lg bg-zinc-100 p-3 dark:bg-zinc-800">
-                        @auth
-                            <flux:button variant="primary" class="w-full" href="mailto:{{ $inzerat->user->email }}?subject={{ rawurlencode('Dotaz k inzerátu: '.$inzerat->nazev) }}">
-                                Napsat email
-                            </flux:button>
-
-                            @if ($inzerat->user->telefon && $inzerat->user->zobrazit_telefon)
-                                <flux:button class="w-full" href="tel:{{ str_replace(' ', '', $inzerat->user->telefon) }}">
-                                    {{ $inzerat->user->telefon }}
-                                </flux:button>
-                            @endif
-                        @else
-                            <flux:text class="text-center text-sm">Kontakt na prodávajícího je dostupný po přihlášení.</flux:text>
-                            <flux:button variant="primary" class="w-full" :href="route('login')" wire:navigate>
-                                Přihlásit se
-                            </flux:button>
-                        @endauth
-                    </div>
-                </flux:card>
-            </div>
+            <x-kontakt-prodavajiciho :inzerat="$inzerat" />
         </div>
     </div>
 </x-layouts::app>

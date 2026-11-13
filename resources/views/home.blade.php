@@ -1,7 +1,7 @@
 @php
     $kroky = [
         ['ikona' => 'magnifying-glass', 'nadpis' => 'Najděte učebnici', 'text' => 'Zadejte kód nebo název předmětu a projděte nabídky spolužáků.'],
-        ['ikona' => 'envelope', 'nadpis' => 'Ozvěte se prodávajícímu', 'text' => 'Napište mu e-mail, nebo zavolejte, pokud telefon zveřejnil. Telefon vidí jen přihlášení.'],
+        ['ikona' => 'envelope', 'nadpis' => 'Ozvěte se prodávajícímu', 'text' => 'Po přihlášení mu pošlete připravenou zprávu e-mailem, nebo zavolejte, pokud telefon zveřejnil.'],
         ['ikona' => 'map-pin', 'nadpis' => 'Domluvte si předání', 'text' => 'Učebnici si předáte osobně, třeba ve škole, a zaplatíte přímo prodávajícímu.'],
     ];
 

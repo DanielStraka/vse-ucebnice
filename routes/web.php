@@ -13,6 +13,10 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::view('inzeraty', 'inzeraty.index')->name('inzeraty.index');
 Route::redirect('dashboard', '/');
 Route::get('inzeraty/{inzerat}', [InzeratController::class, 'show'])->whereNumber('inzerat')->name('inzeraty.show');
+Route::get('inzeraty/{inzerat}/kontakt/registrace', [InzeratController::class, 'kontaktRegistrace'])
+    ->middleware('guest')
+    ->whereNumber('inzerat')
+    ->name('inzeraty.kontakt.registrace');
 Route::view('o-nas', 'o-nas')->name('o-nas');
 Route::view('ochrana-osobnich-udaju', 'ochrana-udaju')->name('ochrana-udaju');
 
@@ -26,6 +30,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('inzeraty/{inzerat}/upravit', [InzeratController::class, 'edit'])->name('inzeraty.edit');
     Route::put('inzeraty/{inzerat}', [InzeratController::class, 'update'])->name('inzeraty.update');
     Route::delete('inzeraty/{inzerat}', [InzeratController::class, 'destroy'])->name('inzeraty.destroy');
+
+    Route::get('inzeraty/{inzerat}/kontakt', [InzeratController::class, 'kontakt'])
+        ->whereNumber('inzerat')
+        ->name('inzeraty.kontakt');
 
     Route::middleware(EnsureUserIsAdministrator::class)->prefix('admin')->name('admin.')->group(function () {
         Route::middleware('password.confirm')->group(function () {

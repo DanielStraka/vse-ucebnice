@@ -49,7 +49,7 @@
                 <flux:heading size="xl" level="2">K čemu je potřebujeme</flux:heading>
                 <ul class="list-disc space-y-2 ps-5 marker:text-zinc-400">
                     <li><flux:text size="lg">Abyste se mohli přihlásit a spravovat své inzeráty.</flux:text></li>
-                    <li><flux:text size="lg">Aby vás mohli kupující kontaktovat. U inzerátu vidí ostatní vaše jméno a mohou vám napsat e-mail. Telefon se zobrazí jen přihlášeným uživatelům, a to jen tehdy, když jeho zobrazení povolíte v nastavení.</flux:text></li>
+                    <li><flux:text size="lg">Aby vás mohli kupující kontaktovat. Vaše jméno vidí u inzerátu všichni. E-mail se zobrazí jen přihlášeným uživatelům a telefon navíc jen tehdy, když jeho zobrazení povolíte v nastavení.</flux:text></li>
                     <li><flux:text size="lg">Abychom web ochránili před zneužitím.</flux:text></li>
                 </ul>
                 <flux:text size="lg">

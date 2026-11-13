@@ -167,4 +167,23 @@ class InzeratController extends Controller
             'fotografie.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ];
     }
+
+    /**
+     * Tlačítko Přihlásit se a kontaktovat. Middleware auth si adresu zapamatuje,
+     * takže se sem uživatel po přihlášení vrátí a okno se zprávou se otevře samo.
+     */
+    public function kontakt(Inzerat $inzerat): RedirectResponse
+    {
+        return to_route('inzeraty.show', ['inzerat' => $inzerat, 'kontakt' => 1]);
+    }
+
+    /**
+     * Odkaz Zaregistrujte se. Po registraci a ověření e-mailu vrátí uživatele k inzerátu.
+     */
+    public function kontaktRegistrace(Inzerat $inzerat): RedirectResponse
+    {
+        redirect()->setIntendedUrl(route('inzeraty.kontakt', $inzerat));
+
+        return to_route('register');
+    }
 }
