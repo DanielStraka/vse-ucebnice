@@ -162,7 +162,6 @@
 
     <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-2">
-            <flux:sidebar.toggle class="lg:hidden" icon="funnel" />
             <flux:heading size="xl">Nabídka inzerátů</flux:heading>
         </div>
 

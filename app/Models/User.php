@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Laravel\Fortify\Contracts\PasskeyUser;
 use Laravel\Fortify\PasskeyAuthenticatable;
@@ -78,5 +79,22 @@ class User extends Authenticatable implements PasskeyUser
     public function jeZablokovany(): bool
     {
         return $this->stav_uctu === 'zablokovany';
+    }
+
+    public function hasVerifiedEmail(): bool
+    {
+        return ! config('app.overovat_email') || parent::hasVerifiedEmail();
+    }
+
+    protected static function booted(): void
+    {
+        static::deleting(function (User $user): void {
+            $soubory = Fotografie::query()
+                ->whereIn('inzerat_id', $user->inzeraty()->select('id'))
+                ->pluck('cesta_k_souboru')
+                ->all();
+
+            Storage::delete($soubory);
+        });
     }
 }
