@@ -66,9 +66,9 @@
 
             <section id="doba" class="space-y-3">
                 <flux:heading size="xl" level="2">Jak dlouho je uchováváme</flux:heading>
-                <flux:text>Údaje uchováváme, dokud máte účet. Inzerát, který smažete, se smaže i s fotografiemi.</flux:text>
-                <flux:text>Účet můžete kdykoli smazat v nastavení. Spolu s ním se smažou i všechny vaše inzeráty a fotografie. Zálohy databáze se uchovávají jeden den.</flux:text>
-                <flux:text>Záznam o přihlášení (relace) se po vypršení automaticky odstraní.</flux:text>
+                <flux:text size="lg">Údaje uchováváme, dokud máte účet. Inzerát, který smažete, se smaže i s fotografiemi.</flux:text>
+                <flux:text size="lg">Účet můžete kdykoli smazat v nastavení. Spolu s ním se smažou i všechny vaše inzeráty a fotografie. Zálohy databáze se uchovávají jeden den.</flux:text>
+                <flux:text size="lg">Záznam o přihlášení (relace) se po vypršení automaticky odstraní.</flux:text>
             </section>
 
             <section id="prava" class="space-y-3">
