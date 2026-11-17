@@ -3,7 +3,7 @@
 @php
     $prodavajici = $inzerat->user;
     $uzivatel = auth()->user();
-    $smiKontaktovat = $uzivatel?->hasVerifiedEmail() ?? false;
+    $smiKontaktovat = $uzivatel !== null;
     $jeMujInzerat = $uzivatel?->is($prodavajici) ?? false;
 
     $telefon = $prodavajici->zobrazit_telefon && filled($prodavajici->telefon) ? $prodavajici->telefon : null;
@@ -33,18 +33,16 @@
         @if (! $smiKontaktovat)
             <div class="flex items-start gap-2">
                 <flux:icon.lock-closed variant="micro" class="mt-0.5 shrink-0 text-zinc-400" />
-                <flux:text>{{ $uzivatel ? 'Kontakt na prodávajícího uvidíte po ověření e-mailu.' : 'Kontakt na prodávajícího uvidíte po přihlášení.' }}</flux:text>
+                <flux:text>Kontakt na prodávajícího uvidíte po přihlášení.</flux:text>
             </div>
 
             <flux:button :href="route('inzeraty.kontakt', $inzerat)" variant="primary" icon="arrow-right-end-on-rectangle" class="w-full">
-                {{ $uzivatel ? 'Ověřit e-mail a kontaktovat' : 'Přihlásit se a kontaktovat' }}
+                Přihlásit se a kontaktovat
             </flux:button>
 
-            @guest
-                <flux:text class="text-center">
-                    Nemáte účet? <flux:link :href="route('inzeraty.kontakt.registrace', $inzerat)">Zaregistrujte se</flux:link>
-                </flux:text>
-            @endguest
+            <flux:text class="text-center">
+                Nemáte účet? <flux:link :href="route('inzeraty.kontakt.registrace', $inzerat)">Zaregistrujte se</flux:link>
+            </flux:text>
         @else
             <div class="space-y-2">
                 <div class="flex items-center gap-2">

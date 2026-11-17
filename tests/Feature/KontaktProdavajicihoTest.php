@@ -25,12 +25,12 @@ test('nepřihlášený nevidí kontakt a může se přihlásit nebo zaregistrova
         ->assertDontSee('111 222 333');
 });
 
-test('neověřený uživatel musí nejdřív ověřit e-mail', function () {
+test('přihlášený uživatel s neověřeným e-mailem kontakt vidí', function () {
     $this->actingAs(User::factory()->unverified()->make());
 
     $this->blade('<x-kontakt-prodavajiciho :inzerat="$inzerat" />', ['inzerat' => $this->inzerat])
-        ->assertSee('Ověřit e-mail a kontaktovat')
-        ->assertDontSee('prodavajici@example.com');
+        ->assertSee('prodavajici@example.com')
+        ->assertSee('Kontaktovat prodávajícího');
 });
 
 test('přihlášený vidí e-mail, telefon a tlačítko pro kontakt', function () {

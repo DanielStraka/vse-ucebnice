@@ -10,7 +10,7 @@ test('stránka O nás se zobrazí', function () {
 test('stránka Ochrana osobních údajů se zobrazí i s přehledem cookies', function () {
     $this->get(route('ochrana-udaju'))
         ->assertOk()
-        ->assertSee('Kdo údaje zpracovává')
+        ->assertSee('Správce osobních údajů')
         ->assertSee('XSRF-TOKEN');
 });
 
