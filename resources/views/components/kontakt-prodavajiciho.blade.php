@@ -118,7 +118,7 @@
                 </div>
 
                 <flux:input label="Komu" :value="$prodavajici->email" readonly copyable />
-                <flux:input label="Předmět" x-model="predmet" />
+                <flux:input label="Předmět" x-model="predmet" copyable />
                 <flux:textarea label="Zpráva" x-model="zprava" x-ref="zprava" rows="11" />
 
                 <div class="space-y-2">
