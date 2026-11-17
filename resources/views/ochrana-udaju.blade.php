@@ -91,7 +91,6 @@
                     Správce osobní údaje dále nezpracovává, pokud neprokáže závažné oprávněné důvody pro zpracování,
                     které převažují nad zájmy nebo právy a svobodami uživatele, nebo pro určení, výkon nebo obhajobu právních nároků.
                 </flux:text>
-                </flux:text>
                 <flux:text size="lg">
                     Domnívá-li se uživatel, že jeho osobní údaje zpracováváme v rozporu s právními předpisy,
                     má právo podat stížnost u dozorového úřadu, kterým je Úřad pro ochranu osobních údajů, se sídlem Pplk. Sochora 27, 170 00 Praha 7
