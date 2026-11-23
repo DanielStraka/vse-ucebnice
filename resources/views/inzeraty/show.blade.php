@@ -1,9 +1,6 @@
 <x-layouts::app :title="$inzerat->nazev">
     <div class="mx-auto max-w-6xl p-6">
-        <a href="{{ route('inzeraty.index') }}" wire:navigate class="inline-flex items-center gap-1 text-sm text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-white">
-            <flux:icon name="arrow-left" class="size-4" />
-            Zpět na učebnice
-        </a>
+        <x-odkaz-zpet />
         <div class="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-3">
             <div class="lg:col-span-2">
                 <div class="grid grid-cols-3 gap-4">
@@ -29,6 +26,8 @@
 
                 <h1 class="mt-8 text-3xl font-bold text-zinc-900 dark:text-white">{{ $inzerat->nazev }}</h1>
 
+                <x-cena-inzeratu :inzerat="$inzerat" class="mt-4 lg:hidden" />
+
                 <div class="mt-3">
                     <flux:badge size="sm">{{ $inzerat->stav_ucebnice_label }}</flux:badge>
                 </div>
@@ -51,7 +50,10 @@
 
                 <hr class="my-6 border-zinc-200 dark:border-zinc-700">
             </div>
-            <x-kontakt-prodavajiciho :inzerat="$inzerat" />
+            <div class="space-y-4">
+                <x-cena-inzeratu :inzerat="$inzerat" class="hidden lg:block" />
+                <x-kontakt-prodavajiciho :inzerat="$inzerat" />
+            </div>
         </div>
     </div>
 </x-layouts::app>

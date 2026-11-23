@@ -1,6 +1,6 @@
 <x-layouts::app :title="__('Moje inzeráty')">
     <div class="p-6">
-        <flux:heading size="xl" class="mb-6">Moje učebnice</flux:heading>
+        <flux:heading size="xl" class="mb-6">Moje inzeráty</flux:heading>
 
         @if (session('status'))
             <div class="mb-6 rounded-lg bg-lime-100 px-4 py-3 text-sm text-lime-800 dark:bg-lime-900/40 dark:text-lime-300">
