@@ -26,6 +26,8 @@ new #[Title('Profile settings')] class extends Component {
     {
         $this->name = Auth::user()->name;
         $this->email = Auth::user()->email;
+        $this->telefon = $user->telefon ?? '';
+        $this->zobrazit_telefon = (bool) $user->zobrazit_telefon;
     }
 
     /**

@@ -1,0 +1,52 @@
+2026-09-10 17:42:04 +0200 Set up a fresh Laravel app
+2026-09-10 17:42:59 +0200 Install Pest
+2026-09-10 17:43:30 +0200 Install Laravel Boost
+2026-09-10 17:43:31 +0200 Configure Boost post-update script
+2026-09-11 15:17:27 +0200 Migrace DB modelu
+2026-09-11 16:18:30 +0200 Uprava stav_ucebnice na nullable
+2026-09-11 16:57:49 +0200 Eloquent modely + relace mezi tablukami
+2026-09-11 17:50:16 +0200 Přidání testovacích dat
+2026-09-15 20:45:16 +0200 Uprava sidebaru
+2026-09-15 20:50:54 +0200 Oprava formatovani
+2026-09-15 21:10:26 +0200 Pridany generic typy pro Eloquent relace, zvyseni memory limitu pro PHPStan
+2026-09-16 17:07:00 +0200 Admin sekce: tabulky uzivatelu, inzeratu a predmetu
+2026-09-16 18:13:40 +0200 Hlavni stranka pristupna vsem
+2026-09-19 15:34:14 +0200 Zobrazení inzerátů na hlavní stránce
+2026-09-24 15:14:53 +0200 Detail inzerátů
+2026-09-24 15:46:24 +0200 Úprava rozložení karet učebnic
+2026-09-24 22:16:41 +0200 Moje učebnice tabulky
+2026-09-25 11:11:13 +0200 Oprava testu a presmerovani po prihlaseni na hlavni stranku
+2026-09-25 12:55:23 +0200 Formulář na tvorbu inzerátů
+2026-09-25 14:01:53 +0200 Uprava a smazaní inzerátů
+2026-09-25 14:42:41 +0200 Smazání více předmětů najednou
+2026-09-25 15:41:04 +0200 Implementace přidání předmětů
+2026-09-25 16:39:34 +0200 Implementace smazání inzerátů
+2026-10-04 14:26:11 +0200 Úprava registrace uživatele + úprava testů
+2026-10-04 18:11:44 +0200 Nastavení + vypnutí passkeys
+2026-10-04 19:38:17 +0200 Blokovani/změna roli/potvrzení hesla/ uživatelů
+2026-10-28 14:14:18 +0100 Dokončení filtrace
+2026-10-28 14:16:56 +0100 Merge branch 'feature/filtrace'
+2026-10-28 16:47:03 +0100 Vzhled
+2026-11-06 13:15:10 +0100 Vzhled podle grafického manuálu
+2026-11-06 13:15:58 +0100 Merge branch 'feature/vzhled'
+2026-11-06 13:32:41 +0100 stránkování
+2026-11-06 13:49:05 +0100 Resize karet
+2026-11-06 15:45:04 +0100 Seeder s tady, menší ui úpravy
+2026-11-07 16:30:07 +0100 Příprava fotografií
+2026-11-07 16:37:25 +0100 Aktualizace po composer audit
+2026-11-09 18:14:53 +0100 Přidání inzerátů do seederu
+2026-11-12 17:54:46 +0000 Bump the github-actions group across 1 directory with 2 updates
+2026-11-13 13:09:19 +0100 Stránky: O nás a Ochrana osobních údajů
+2026-11-13 14:11:22 +0100 Patička
+2026-11-13 16:25:55 +0100 Přesunutí filtrů
+2026-11-13 16:44:03 +0100 Drobné úpravy sidebaru, přejmenovaní webu
+2026-11-13 18:26:39 +0100 Landing page
+2026-11-13 19:57:11 +0100 Přepracování kontaktu prodávajícího
+2026-11-15 20:58:10 +0100 Kontakt jen po přihlášení, úprava výpisu, mail
+2026-11-15 21:46:58 +0100 změna písma
+2026-11-17 16:41:49 +0100 Úprava textů: o nás/ochrana uživatelů
+2026-11-17 16:46:32 +0100 Úprava značky
+2026-11-17 17:18:45 +0100 Ověření účtu
+2026-11-17 17:45:18 +0100 Neověřený uživatel nemůže přidat inzerát
+2026-11-17 18:07:37 +0100 Možnost kopírovat předmět mailu
+2026-11-23 18:45:33 +0100 Detail inzerátu: cena v kartě, odkaz zpět se zachováním filtrů, název Moje inzeráty
