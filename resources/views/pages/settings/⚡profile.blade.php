@@ -24,6 +24,7 @@ new #[Title('Profile settings')] class extends Component {
      */
     public function mount(): void
     {
+        $user = Auth::user();
         $this->name = Auth::user()->name;
         $this->email = Auth::user()->email;
         $this->telefon = $user->telefon ?? '';
