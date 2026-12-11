@@ -132,7 +132,7 @@ return [
     |
     */
 
-    'contact_email' => env('APP_CONTACT_EMAIL', 'straka.d8@gmail.com'),
+    'contact_email' => env('APP_CONTACT_EMAIL', 'knihomol.kontakt@gmail.com'),
     'overovat_email' => env('OVEROVAT_EMAIL', true),
 
 ];
