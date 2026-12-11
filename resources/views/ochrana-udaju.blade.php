@@ -67,6 +67,9 @@
                     Administrátor webu má přístup pouze k údajům nezbytným ke správě uživatelských účtů a inzerátů.
                     Web je provozován na hostingu Laravel Cloud, přičemž databáze i fotografie jsou uloženy na území Evropské unie.
                     E-maily k ověření e-mailové adresy a obnovení hesla jsou odesílány prostřednictvím služby Gmail společnosti Google.
+                    Na tyto e-maily se uložení na území Evropské unie nevztahuje: Google může e-mailovou adresu příjemce a
+                    obsah zprávy zpracovávat i na serverech mimo Evropskou unii. Společnost Google LLC je certifikovaná podle rámce
+                    EU-U.S. Data Privacy Framework.
                 </flux:text>
             </section>
 

@@ -20,7 +20,7 @@ class EnsureUserIsNotBlocked
             $request->session()->invalidate();
             $request->session()->regenerateToken();
 
-            return redirect()->route('login')->with('status', 'Tvůj účet byl zablokován. Pokud jde podle tebe o omyl, kontaktuj administrátora.');
+            return redirect()->route('login')->with('status', 'Váš účet byl zablokován. Pokud se domníváte, že jde o omyl, kontaktujte administrátora.');
         }
 
         return $next($request);
